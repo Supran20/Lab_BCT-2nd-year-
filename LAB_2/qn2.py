@@ -38,7 +38,7 @@ if __name__ == "__main__":
     ys = [p[1] for p in result]
 
     plt.figure(figsize=(6, 6))
-    plt.plot([1, 9], [2, 5], linestyle="--", label="Line (1,2) to (9,5)")
+    plt.plot([1, 9], [2, 5], linestyle="--", label="Line (2,1) to (5,9)")
     plt.scatter(xs, ys, marker="s", s=120, label="Pixels")
     plt.grid(True)
     plt.xticks(range(0, 11))
