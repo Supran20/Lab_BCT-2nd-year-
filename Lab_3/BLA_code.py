@@ -50,10 +50,10 @@ def plot_graph(steps):
     plt.grid(True)
     plt.show()
 
-
-# Main
-x1, y1 = 2, 3
-x2, y2 = 10, 8
+x1 = int(input("Enter x1: "))
+y1 = int(input("Enter y1: "))
+x2 = int(input("Enter x2: "))
+y2 = int(input("Enter y2: "))
 
 data = bresenham(x1, y1, x2, y2)
 print_table(data)
