@@ -64,4 +64,4 @@ for x, y in zip(p, q):
 print("x =",p)
 print("y =",q)
 
-plot_line(pts,x1,y1,x2,y2) whats rhis then
+plot_line(pts,x1,y1,x2,y2)
