@@ -1,0 +1,86 @@
+
+import matplotlib.pyplot as plt
+
+def bresenham(x1, y1, x2, y2):
+    dx = abs(x2 - x1)
+    dy = abs(y2 - y1)
+
+    if x2 > x1:
+        lx = 1
+    else:
+        lx = -1
+
+    if y2 > y1:
+        ly = 1
+    else:
+        ly = -1
+
+    points_x = [x1]
+    points_y = [y1]
+
+    print("\nBresenham Line Drawing Algorithm")
+    print("-" * 75)
+    print(f"{'Step':<8}{'P (Before)':<15}{'X':<10}{'Y':<10}{'Decision':<15}{'P (After)':<12}")
+    print("-" * 75)
+
+    print(f"{0:<8}{'-':<15}{x1:<10}{y1:<10}{'Initial':<15}{'-':<12}")
+
+    if dx > dy:
+        p0 = (2 * dy) - dx
+
+        for k in range(1, dx + 1):
+            old_p = p0
+            x1 = x1 + lx
+
+            if p0 < 0:
+                decision = "P < 0"
+                p0 = p0 + (2 * dy)
+
+            else:
+                decision = "P >= 0"
+                y1 = y1 + ly
+                p0 = p0 + (2 * dy) - (2 * dx)
+
+            print(f"{k:<8}{old_p:<15}{x1:<10}{y1:<10}{decision:<15}{p0:<12}")
+
+            points_x.append(x1)
+            points_y.append(y1)
+
+    else:
+        p0 = (2 * dx) - dy
+
+        for k in range(1, dy + 1):
+            old_p = p0
+            y1 = y1 + ly
+
+            if p0 < 0:
+                decision = "P < 0"
+                p0 = p0 + (2 * dx)
+
+            else:
+                decision = "P >= 0"
+                x1 = x1 + lx
+                p0 = p0 + (2 * dx) - (2 * dy)
+
+            print(f"{k:<8}{old_p:<15}{x1:<10}{y1:<10}{decision:<15}{p0:<12}")
+
+            points_x.append(x1)
+            points_y.append(y1)
+
+    print("-" * 75)
+
+    plt.plot(points_x, points_y, marker='o',
+             color='blue', linewidth=2)
+
+    plt.title("Bresenham Line Drawing Algorithm")
+    plt.xlabel("X-axis")
+    plt.ylabel("Y-axis")
+    plt.grid(True)
+
+    plt.xticks(range(min(points_x)-1, max(points_x)+2))
+    plt.yticks(range(min(points_y)-1, max(points_y)+2))
+
+    plt.show()
+
+
+bresenham(15, 5, 9, 16)
