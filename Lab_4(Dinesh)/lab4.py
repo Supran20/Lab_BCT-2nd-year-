@@ -57,4 +57,3 @@ plt.ylabel("Y-axis")
 plt.grid(True)
 plt.axis("equal")
 plt.show()
-```[cite: 16, 17]
