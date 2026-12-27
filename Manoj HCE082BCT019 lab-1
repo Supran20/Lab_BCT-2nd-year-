@@ -1,0 +1,176 @@
+LAB: 1
+
+LAB TITLE: PYTHON BASICS
+
+Objectives:
+
+i. To understand the built-in data structures of Python: list, tuple, set and dictionary.
+
+ii. To learn the syntax used to create and access each data structure.
+
+iii. To observe the behaviour of each data structure by running simple Python programs.
+
+Theory:
+
+A data structure is a way of organising and storing data in memory so that it can be accessed and modified efficiently. Python provides four commonly used built-in data structures. They are as follows:
+
+1. List
+
+A list is an ordered, mutable (changeable) collection of items. It allows duplicate values and can hold items of different data types. Items are accessed using a zero-based index.
+
+Syntax:
+
+list_name = [item1, item2, item3]
+list_name[index]
+list_name.append(item)
+list_name[index] = value
+
+2. Tuple
+
+A tuple is an ordered, immutable collection of items. Once created, its elements cannot be added, removed or changed. Tuples allow duplicate values.
+
+Syntax:
+
+tuple_name = (item1, item2, item3)
+tuple_name[index]
+single_item = (item1,)
+
+A dictionary is a mutable collection of key-value pairs. Each key must be unique and immutable, and it is used to access its corresponding value. From Python 3.7 onwards, dictionaries preserve insertion order.
+
+Syntax:
+
+dict_name = {key1: value1, key2: value2}
+dict_name[key]
+dict_name[new_key] = value
+
+Table 1: Comparison of Python data structures
+
+Structure	Ordered	Mutable	Duplicates	Brackets
+List	Yes	Yes	Allowed	[ ]
+Tuple	Yes	No	Allowed	( )
+Set	No	Yes	Not allowed	{ }
+Dictionary	Yes (3.7+)	Yes	Unique keys	{ key: value }
+
+Discussion:
+
+In this lab, the four built-in Python data structures (list, tuple, set and dictionary) were created, accessed and modified. The behaviour observed for each of them is discussed below.
+
+i. List: Items could be added at the end of the list and existing items could be replaced using their index. This confirms that lists are ordered and mutable.
+
+ii. Tuple: Elements could be read using their index, but any attempt to change a value raised a TypeError. This confirms that tuples are immutable.
+
+
+
+
+TASK-1 :Find dx and dy between two points
+x1 = float(input("Enter x1: "))
+y1 = float(input("Enter y1: "))
+x2 = float(input("Enter x2: "))
+y2 = float(input("Enter y2: "))
+
+dx = x2 - x1
+dy = y2 - y1
+
+print("dx =", dx)
+print("dy =", dy)
+
+TASK-2:Check whether a number is positive, negative or zero
+
+num = float(input("Enter a number: "))
+
+if num > 0:
+    print("Positive number")
+elif num < 0:
+    print("Negative number")
+else:
+    print("Zero")
+
+TASK-3: Find the quadrant of a point (x, y)
+
+x = float(input("Enter x: "))
+y = float(input("Enter y: "))
+
+if x > 0 and y > 0:
+    print("First Quadrant")
+elif x < 0 and y > 0:
+    print("Second Quadrant")
+elif x < 0 and y < 0:
+    print("Third Quadrant")
+elif x > 0 and y < 0:
+    print("Fourth Quadrant")
+elif x == 0 and y == 0:
+    print("Origin")
+elif x == 0:
+    print("Y-axis")
+else:
+    print("X-axis")
+
+
+TASK-4:Print the multiplication table of a number
+
+num = int(input("Enter a number: "))
+
+for i in range(1, 11):
+    print(num, "x", i, "=", num * i)
+
+TASK-5:Find the sum of all numbers from 1 to n
+
+n = int(input("Enter a number: "))
+
+total = 0
+
+for i in range(1, n + 1):
+    total = total + i
+
+print("Sum =", total)
+
+TASK-6:Create a dictionary for a student and print keys and values using items()
+
+student = {
+    "name": "Manoj",
+    "roll": 10,
+    "marks": 85
+}
+
+for key, value in student.items():
+    print(key, ":", value)
+
+
+TASK-7:Generate the first 10 multiples of 3 using list comprehension
+
+multiples = [3 * i for i in range(1, 11)]
+
+print(multiples)
+
+TASK-8:Write is_even(n) that returns True or False
+
+def is_even(n):
+    return n % 2 == 0
+
+num = int(input("Enter a number: "))
+
+print(is_even(num))
+
+TASK-9:Write slope(p1, p2) that returns dy/dx or None for a vertical line
+
+def slope(p1, p2):
+    dx = p2[0] - p1[0]
+    dy = p2[1] - p1[1]
+
+    if dx == 0:
+        return None
+
+    return dy / dx
+
+
+p1 = (2, 3)
+p2 = (4, 7)
+
+print("Slope =", slope(p1, p2))
+
+
+
+
+
+    
+    
